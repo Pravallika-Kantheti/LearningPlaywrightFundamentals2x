@@ -21,8 +21,15 @@ test.fail('expected to fail', async ({ page }) => {
 });
 
 // Slow test (3x timeout)
-test.slow('slow test', async ({ page }) => {
-    // Has extended timeout
+test('conditionally slow test', async ({ page }) => {
+    // Apply slow mode only in CI environment
+    if (true) {
+        test.slow();
+    }
+
+    await page.goto('https://example.com');
+    await page.waitForTimeout(5000); // Simulate slow operation
+    await expect(page).toHaveTitle(/Example/);
 });
 
 // Conditional skip
